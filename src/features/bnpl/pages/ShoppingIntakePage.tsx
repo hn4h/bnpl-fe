@@ -20,34 +20,11 @@ export function ShoppingIntakePage() {
           <Input defaultValue="Tai nghe Sony WH-1000XM5" />
         </label>
         <label>
-          Giá trị giao dịch
+          Số tiền mua
           <Input defaultValue="5.000.000đ" />
-        </label>
-        <div className="field-grid">
-          <label>
-            Thu nhập tháng
-            <Input defaultValue="18.000.000đ" />
-          </label>
-          <label>
-            Tiền còn lại
-            <Input defaultValue="6.400.000đ" />
-          </label>
-        </div>
-        <label>
-          Mục tiêu cần giữ
-          <select defaultValue="emergency">
-            <option value="emergency">Quỹ dự phòng 30 triệu</option>
-            <option value="travel">Du lịch Đà Nẵng</option>
-            <option value="study">Khóa học chuyên môn</option>
-          </select>
         </label>
         <Button>Phân tích khả năng trả</Button>
       </article>
-
-      <InsightCard
-        title="Dấu hiệu cần chú ý"
-        body="Giao dịch này chiếm 27,7% phần tiền còn lại trong tháng. Nên chọn kỳ trả không trùng ngày thuê nhà."
-      />
     </div>
   )
 }

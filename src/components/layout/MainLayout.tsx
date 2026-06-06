@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { AppRouteId } from '../../constants/routes'
 import type { NavigationTab } from '../../types/common.type'
 import { Header } from './Header'
@@ -17,12 +17,29 @@ export function MainLayout({
   navigationTabs,
   onRouteChange,
 }: MainLayoutProps) {
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false)
+
+  const handleRouteChange = (routeId: AppRouteId) => {
+    onRouteChange(routeId)
+    setIsNavigationOpen(false)
+  }
+
   return (
     <main className="shell">
       <div className="phone-frame">
-        <Header activeRoute={activeRoute} />
+        <Header
+          activeRoute={activeRoute}
+          isNavigationOpen={isNavigationOpen}
+          onMenuClick={() => setIsNavigationOpen((isOpen) => !isOpen)}
+        />
         <section className="screen">{children}</section>
-        <NavigationBar activeTab={activeRoute} tabs={navigationTabs} onTabChange={onRouteChange} />
+        <NavigationBar
+          activeTab={activeRoute}
+          isOpen={isNavigationOpen}
+          tabs={navigationTabs}
+          onClose={() => setIsNavigationOpen(false)}
+          onTabChange={handleRouteChange}
+        />
       </div>
     </main>
   )
